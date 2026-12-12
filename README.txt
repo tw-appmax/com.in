@@ -1,6 +1,6 @@
 BOBCAPS 图标替换包
 
-将以下文件上传到 GitHub 仓库 bobcapskhysdw 的根目录：
+将以下文件上传到 GitHub 仓库 com.in 的根目录：
 - icon-512.png
 - icon-192.png
 - apple-touch-icon.png
