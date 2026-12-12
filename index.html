@@ -1,34 +1,157 @@
+
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<meta http-equiv="refresh" content="0;url=https://www.ibirge.com/">
-<!-- build 20261212172900 -->
-<title>跳转中</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>bob World Etrade</title>
+
+<meta name="theme-color" content="#ff5a1f">
+<meta name="application-name" content="bob">
+<meta name="apple-mobile-web-app-title" content="bob">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- Website icons -->
+<link rel="icon" type="image/png" href="./favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+
 <style>
-html,body{margin:0;background:#111;color:#eee;font-family:sans-serif;height:100%;display:flex;align-items:center;justify-content:center}
-a{color:#8ab4f8}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #ff5a1f;
+    font-family: Arial, sans-serif;
+}
+
+#app {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #ffffff;
+}
+
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ff5a1f;
+    color: #ffffff;
+}
+
+.loading-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.loading-logo {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 22px;
+    margin-bottom: 25px;
+}
+
+.loading-title {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.loading-text {
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+#fallback {
+    position: fixed;
+    bottom: 25px;
+    left: 0;
+    width: 100%;
+    z-index: 10000;
+    text-align: center;
+    display: none;
+}
+
+#fallback a {
+    color: #ffffff;
+    font-size: 14px;
+}
 </style>
+</head>
+
+<body>
+
+<!-- Loading screen -->
+<div id="loading">
+    <div class="loading-content">
+
+        <img
+            class="loading-logo"
+            src="./apple-touch-icon.png"
+            alt="bob">
+
+        <div class="loading-title">
+            bob World Etrade
+        </div>
+
+        <div class="loading-text">
+            Loading...
+        </div>
+
+    </div>
+</div>
+
+<!-- Target website -->
+<iframe
+    id="app"
+    src="https://www.ibirge.com/"
+    title="bob World Etrade"
+    allow="fullscreen"
+    referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+
+<!-- Fallback link -->
+<div id="fallback">
+    <a href="https://www.ibirge.com/">
+        Open Website
+    </a>
+</div>
+
 <script>
-(function(){
-  var d = {"mode": "random", "urls": ["https://www.ibirge.com/"], "v": "20261212172900"};
-  var list = d.urls || [];
-  if (!list.length) return;
-  var i = 0;
-  if (d.mode === "random") {
-    if (list.length > 1) {
-      i = Math.floor(Math.random() * list.length);
-    }
-  }
-  location.replace(list[i]);
+(function () {
+
+    var frame = document.getElementById('app');
+    var loading = document.getElementById('loading');
+    var fallback = document.getElementById('fallback');
+
+    frame.addEventListener('load', function () {
+        loading.style.display = 'none';
+    });
+
+    // Show fallback link after 15 seconds.
+    setTimeout(function () {
+        fallback.style.display = 'block';
+    }, 15000);
+
 })();
 </script>
-</head>
-<body>
-<p>正在跳转… 若无反应请 <a href="https://www.ibirge.com/">点这里</a></p>
+
 </body>
 </html>
