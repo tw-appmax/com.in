@@ -1,6 +1,6 @@
-bob World Etrade 图标替换包
+BOBCAPS 图标替换包
 
-将以下文件上传到 GitHub 仓库 bobcapsvip888 的根目录：
+将以下文件上传到 GitHub 仓库 bobcapskhysdw 的根目录：
 - icon-512.png
 - icon-192.png
 - apple-touch-icon.png
@@ -8,10 +8,10 @@ bob World Etrade 图标替换包
 - manifest.webmanifest
 
 把 head-snippet.html 中的标签复制到 index.html 的 <head> 内。
-将网页标题改为 bob World Etrade（可选）。
+将网页标题改为 BOBCAPS（可选）。
 
 原始书签入口保持：
-https://githappy778.github.io/bobcapsvip888/
+https://khysdw.github.io/com.in/
 
 iPhone：Safari 打开原始网址 -> 分享 -> 添加到主屏幕。
 Android：Chrome 打开原始网址 -> 菜单 -> 添加到主屏幕/安装应用。
